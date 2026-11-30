@@ -9,4 +9,4 @@ Aplicación web sencilla en **HTML, CSS y JavaScript** pensada para repasar y me
 
 ## Cómo usar
 1. Abre `index.html` directamente en tu navegador (o usa Live Server en VS Code).
-2. Sube este proyecto a tu repositorio de GitHub siguiendo la Fase 1 de la guía (`git init`, `git add .`, `git commit -m "Commit inicial"`, `git remote add origin ...`, `git push -u origin master`).
+2. Sube este proyecto a tu repositorio de GitHub siguiendo la Fase 1 de la guía (`git init`, `git add .`, `git commit -m "Commit inicial"`, `git remote add origin ...`, `git push -u origin master`).ñññññññññ

@@ -21,7 +21,8 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  padding-bottom: 7;
+  padding-bottom: 7,
+  var(--success)
 }
 
 body {
