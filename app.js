@@ -20,7 +20,7 @@ const PHASES = [
         id: 'step-2',
         title: '2. Renombrar rama principal a master (si lo piden)',
         note: 'Verifica con git branch que el asterisco * esté en master.',
-        note: "prueba",
+        note: "pruebañññññññññññññññ",
         commands: [
           { label: 'Renombrar main a master', code: 'git branch -m main master' },
           { label: 'Verificar rama actual', code: 'git branch' }
