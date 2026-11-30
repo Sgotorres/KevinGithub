@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Maestra de Git & GitHub — Entrenador Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1> poder </h1>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">git</span>
+        <div>
+          <h1>Guía Maestra de Git &amp; GitHub</h1>
+          <p class="subtitle">Checklist de evaluación + entrenador de comandos</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch" aria-label="Modo de estudio">
+        <button id="btn-mode-guide" class="mode-btn active" type="button">
+          Guía y Checklist
+        </button>
+        <button id="btn-mode-quiz" class="mode-btn" type="button">
+          Evaluación (Profesor)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Barra de progreso global -->
+    <section class="progress-card" aria-label="Progreso de estudio">
+      <div class="progress-header">
+        <div>
+          <span class="progress-label">Progreso de la guía</span>
+          <strong id="progress-text">0 de 12 pasos completados</strong>
+        </div>
+        <button id="btn-reset-progress" class="btn-ghost" type="button">
+          Reiniciar progreso
+        </button>
+      </div>
+      <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 1: GUÍA INTERACTIVA -->
+    <section id="view-guide" class="view-section">
+      <div class="controls-bar">
+        <div class="search-box">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar comando o paso (ej. switch, merge, issue, clone)..."
+            aria-label="Buscar comandos o pasos"
+          />
+        </div>
+        <div class="phase-filters" id="phase-filters" role="group" aria-label="Filtrar por fase">
+          <button class="filter-chip active" data-phase="all" type="button">Todas</button>
+          <button class="filter-chip" data-phase="1" type="button">Fase 1</button>
+          <button class="filter-chip" data-phase="2" type="button">Fase 2</button>
+          <button class="filter-chip" data-phase="3" type="button">Fase 3</button>
+          <button class="filter-chip" data-phase="4" type="button">Fase 4</button>
+          <button class="filter-chip" data-phase="5" type="button">Fase 5</button>
+        </div>
+      </div>
+
+      <div id="phases-container" class="phases-container"></div>
+    </section>
+
+    <!-- VISTA 2: MODO PRÁCTICA / EVALUACIÓN CON EL PROFESOR -->
+    <section id="view-quiz" class="view-section hidden" aria-label="Evaluación paso a paso con el profesor">
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <div class="quiz-badges">
+            <span class="quiz-badge" id="quiz-phase-badge">Fase 1</span>
+            <span class="quiz-step-counter" id="quiz-step-counter">Pregunta 1 de 18</span>
+          </div>
+          <span class="quiz-score">Aciertos: <strong id="quiz-score-value">0</strong> / <span id="quiz-total-value">0</span></span>
+        </div>
+
+        <p class="professor-label">El profesor pregunta:</p>
+        <h2 id="quiz-question" class="quiz-question">Cargando pregunta...</h2>
+        <p id="quiz-context" class="quiz-context"></p>
+
+        <form id="quiz-form" class="quiz-form" autocomplete="off">
+          <label for="quiz-input" class="sr-only">Escribe el comando de Git</label>
+          <div class="terminal-input-wrap">
+            <span class="terminal-prompt">$</span>
+            <input
+              id="quiz-input"
+              type="text"
+              placeholder="Escribe el comando exacto..."
+              spellcheck="false"
+            />
+          </div>
+          <div class="quiz-actions">
+            <button type="submit" class="btn-primary">Responder</button>
+            <button type="button" id="btn-quiz-hint" class="btn-secondary">Ver pista</button>
+            <button type="button" id="btn-quiz-show" class="btn-ghost">Mostrar respuesta</button>
+            <button type="button" id="btn-quiz-next" class="btn-secondary">Siguiente pregunta</button>
+            <button type="button" id="btn-quiz-restart" class="btn-ghost">Reiniciar evaluación</button>
+          </div>
+        </form>
+
+        <div id="quiz-feedback" class="quiz-feedback hidden" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Proyecto de práctica para Git &amp; GitHub &bull; Listo para subir con <code>git push</code></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
